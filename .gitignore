@@ -1,0 +1,20 @@
+# Build
+target/
+build/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Segredos (nunca versionar)
+.env
+*.pem
