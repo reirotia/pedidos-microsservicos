@@ -1,0 +1,20 @@
+o que o @SpringBootApplication faz.
+
+Quem inicializa de fato é esta linha dentro do main:
+SpringApplication.run(CatalogoServiceApplication.class, args);
+
+A anotação diz ao Spring como montar a aplicação. Ela é um atalho para três anotações juntas:
+
+┌──────────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│         Anotação         │                                                         O que faz                                                         │
+├──────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ @SpringBootConfiguration │ Marca a classe como fonte de configuração                                                                                 │
+├──────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ @EnableAutoConfiguration │ A "mágica" do Spring Boot: olha as dependências do pom.xml e configura tudo sozinho. Viu o webmvc? Sobe um Tomcat na      │
+│                          │ porta 8080. Na próxima aula, vendo o driver do PostgreSQL, vai configurar a conexão.                                      │
+├──────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ @ComponentScan           │ Varre o pacote da classe e os subpacotes procurando classes anotadas (@RestController, @Service, @Repository…) para criar │
+│                          │  e gerenciar                                                                                                              │
+└──────────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+O @ComponentScan explica o que eu disse antes: o ProdutoController precisa estar no pacote br.com.reinaldo.catalogo_service ou abaixo dele. Fora disso o Spring não o encontra e o /produtos dá 404, um erro clássico de iniciante.
